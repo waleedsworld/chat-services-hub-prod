@@ -1,69 +1,150 @@
-# Welcome to your Lovable project
+# 💬 Chat Services Hub
 
-## Project info
+> Every WhatsApp business workflow, under one roof. Messaging, OTP, surveys, alerts, leads, trading bots — and a live API playground to poke at it all.
 
-**URL**: https://lovable.dev/projects/57a1a05e-86ca-406b-b5d2-a33f78d9299e
+A single, hand-built React front-end that ties together eight WhatsApp-flavoured services into one tidy, theme-aware hub. Think of it as the switchboard for a whole messaging platform: pick a tile, land on a rich service page, and get straight to the good stuff.
 
-## How can I edit this code?
+**🔗 Live demo:** _added below once the site is deployed_ → `LIVE_URL_PLACEHOLDER`
 
-There are several ways of editing your application.
+<p align="center">
+  <img src="docs/media/home-desktop.png" alt="Chat Services Hub landing page" width="100%" />
+</p>
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/57a1a05e-86ca-406b-b5d2-a33f78d9299e) and start prompting.
+## ✨ Why it's cool
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Eight services, one hub.** Anonymous messaging, e-SIM numbers, OTP delivery, marketing & leads, bulk surveys, API integration, a trading bot and a real-time alerts service — all reachable from a single homepage grid (and a slide-out drawer).
+- **A real API playground.** Fire test requests, review numbers, and read the built-in API documentation without leaving the app.
+- **Light & dark, done right.** A one-tap theme toggle that actually remembers your choice.
+- **Genuinely responsive.** Looks sharp on a 4K monitor and thumb-friendly on a phone — the service grid reflows from four columns down to one.
+- **No dead ends.** Every navigation link, drawer item and CTA goes somewhere real, with a friendly 404 catching anything that doesn't.
 
-**Use your preferred IDE**
+<p align="center">
+  <img src="docs/media/services-grid.png" alt="Services grid" width="100%" />
+</p>
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🧰 Tech stack
 
-Follow these steps:
+| Layer | Tooling |
+|------|---------|
+| Framework | [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) |
+| Build tool | [Vite 5](https://vitejs.dev/) (SWC-powered) |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) (Radix primitives) |
+| Routing | [React Router v6](https://reactrouter.com/) |
+| Data/UX | TanStack Query, React Hook Form + Zod, Recharts, Sonner toasts |
+| Icons | [lucide-react](https://lucide.dev/) |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🚀 Getting started (from absolute zero)
 
-# Step 3: Install the necessary dependencies.
-npm i
+New to all this? No sweat — here's the whole thing, copy-paste friendly.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### 1. Install the prerequisites
+
+You need **Node.js 18 or newer** (which comes with `npm`). Check what you've got:
+
+```bash
+node --version
+npm --version
+```
+
+If Node is missing or old, the comfiest way to manage it is [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
+
+```bash
+# install nvm, then:
+nvm install 20
+nvm use 20
+```
+
+### 2. Grab the code
+
+```bash
+git clone https://github.com/waleedsworld/chat-services-hub-prod.git
+cd chat-services-hub-prod
+```
+
+### 3. Install the dependencies
+
+```bash
+npm install
+```
+
+### 4. Fire up the dev server
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Vite will print a local URL (usually **http://localhost:8080**). Open it in your browser and you're off. 🎉
+Save any file and the page hot-reloads instantly.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 5. Build for production (optional)
 
-**Use GitHub Codespaces**
+```bash
+npm run build      # outputs a static site to dist/
+npm run preview    # serves that build locally so you can sanity-check it
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+That `dist/` folder is a plain static bundle — drop it on Cloudflare Pages, Netlify, Vercel, GitHub Pages, or any bucket that serves HTML.
 
-## What technologies are used for this project?
+---
 
-This project is built with .
+## 🗺️ Routes at a glance
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+| Path | What lives there |
+|------|------------------|
+| `/` | Landing page — hero, services grid, footer |
+| `/anonymous-message` | Anonymous WhatsApp messaging |
+| `/e-whatsapp-sim` | Virtual e-SIM WhatsApp numbers |
+| `/otp-service` | One-time-password delivery |
+| `/marketing-leads` | Marketing & lead capture |
+| `/bulk-surveys` | Large-scale in-chat surveys |
+| `/api-integration` | Developer API + docs |
+| `/trading-bot` | Conversational trading bot |
+| `/alerts-service` | Real-time alerts |
+| `/create-list`, `/create-campaign`, `/campaigns` | Campaign & contact-list tooling |
+| `/api-testing`, `/test-api`, `/review-numbers` | The API playground |
+| _anything else_ | A friendly 404 |
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/57a1a05e-86ca-406b-b5d2-a33f78d9299e) and click on Share -> Publish.
+## 📸 A few more looks
 
-## I want to use a custom domain - is that possible?
+| Dark mode | OTP service page |
+|-----------|------------------|
+| ![Dark mode](docs/media/home-dark.png) | ![OTP service](docs/media/otp-service.png) |
 
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+| Alerts service | Mobile |
+|----------------|--------|
+| ![Alerts service](docs/media/alerts-service.png) | <img src="docs/media/home-mobile.png" width="260" alt="Mobile view" /> |
+
+---
+
+## 📂 Project structure
+
+```
+src/
+├── components/         # Navbar, Hero, SideDrawer, ServicesSection, Footer, ScrollToTop
+│   ├── api-docs/       # Embedded API documentation
+│   └── ui/             # shadcn/ui primitives
+├── hooks/              # use-theme, use-mobile, use-toast
+├── pages/              # One file per route (services, campaigns, API playground, 404)
+├── services/           # apiService — the fetch layer
+├── utils/              # helpers (sanitisation, etc.)
+├── App.tsx             # Router + all route wiring
+└── main.tsx            # App entry point
+```
+
+---
+
+## 🤝 Contributing
+
+PRs, issues and wild ideas are all welcome. The rule of thumb: keep it typed, keep it responsive, and run `npm run build` before you push so nothing sneaks through broken.
+
+## 📄 License
+
+MIT — do cool things with it. Built with care by **Waleed Ajmal**.
