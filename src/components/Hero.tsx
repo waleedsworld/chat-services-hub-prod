@@ -1,8 +1,13 @@
-
 import { Button } from "./ui/button";
 import { MessageSquare } from "lucide-react";
 
 export default function Hero() {
+  const scrollToServices = () => {
+    document
+      .getElementById("services")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -19,11 +24,15 @@ export default function Hero() {
             everything you need in one platform.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-whatsapp-light hover:bg-whatsapp-dark text-white">
+            <Button
+              size="lg"
+              onClick={scrollToServices}
+              className="bg-whatsapp-light hover:bg-whatsapp-dark text-white"
+            >
               <MessageSquare className="mr-2 h-5 w-5" />
               Get Started
             </Button>
-            <Button size="lg" variant="outline">
+            <Button size="lg" variant="outline" onClick={scrollToServices}>
               Learn More
             </Button>
           </div>
