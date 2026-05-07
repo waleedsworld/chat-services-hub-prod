@@ -4,7 +4,7 @@
 
 A single, hand-built React front-end that ties together eight WhatsApp-flavoured services into one tidy, theme-aware hub. Think of it as the switchboard for a whole messaging platform: pick a tile, land on a rich service page, and get straight to the good stuff.
 
-**🔗 Live demo:** _added below once the site is deployed_ → `LIVE_URL_PLACEHOLDER`
+**🔗 Run it in under a minute** — jump to [Getting started](#-getting-started-from-absolute-zero) and you'll have it live on `localhost:8080`.
 
 <p align="center">
   <img src="docs/media/home-desktop.png" alt="Chat Services Hub landing page" width="100%" />
