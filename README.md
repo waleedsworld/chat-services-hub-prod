@@ -124,6 +124,44 @@ That `dist/` folder is a plain static bundle — drop it on Cloudflare Pages, Ne
 
 ---
 
+## 🧪 A/B testing
+
+A tiny, dependency-free experimentation harness lives in `src/lib/ab-testing`.
+Variant assignment is a **pure function** of a stable per-visitor id (stored in
+`localStorage`), so the same visitor always sees the same variant with no
+backend involved.
+
+**Define an experiment** in `src/lib/ab-testing/config.ts`:
+
+```ts
+{
+  id: "hero-cta-copy",
+  variants: [
+    { id: "control", weight: 1 },
+    { id: "explore", weight: 1 },
+  ],
+}
+```
+
+**Read the assignment** anywhere under `<AbTestingProvider>` (already wired in
+`App.tsx`):
+
+```tsx
+const variant = useVariant("hero-cta-copy");
+const track = useAbTracker();
+
+<Button onClick={() => track("cta_click", { variant })}>
+  {variant === "explore" ? "Explore Services" : "Get Started"}
+</Button>
+```
+
+An `experiment_exposure` event fires automatically on first render. Point events
+at your analytics of choice via `<AbTestingProvider onEvent={...}>`; by default
+they flow to `window.dataLayer` (if present) and to the console in dev. Force a
+variant for QA with a URL query, e.g. `?ab_hero-cta-copy=explore`.
+
+---
+
 ## 📂 Project structure
 
 ```
@@ -131,6 +169,9 @@ src/
 ├── components/         # Navbar, Hero, SideDrawer, ServicesSection, Footer, ScrollToTop
 │   ├── api-docs/       # Embedded API documentation
 │   └── ui/             # shadcn/ui primitives
+├── lib/
+│   ├── ab-testing/     # Lightweight A/B experimentation harness
+│   └── utils.ts        # cn() + shared helpers
 ├── hooks/              # use-theme, use-mobile, use-toast
 ├── pages/              # One file per route (services, campaigns, API playground, 404)
 ├── services/           # apiService — the fetch layer

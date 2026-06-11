@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import ScrollToTop from "@/components/ScrollToTop";
+import { AbTestingProvider } from "@/lib/ab-testing";
 
 // The landing page is the first thing every visitor sees, so keep it in the
 // main bundle. Every other route is code-split and fetched on demand, which
@@ -49,10 +50,11 @@ function PageFallback() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Router>
-        <ScrollToTop />
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
+      <AbTestingProvider>
+        <Router>
+          <ScrollToTop />
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
             <Route path="/" element={<Index />} />
 
             {/* Services */}
@@ -79,9 +81,10 @@ function App() {
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Suspense>
-        <Toaster />
-      </Router>
+          </Suspense>
+          <Toaster />
+        </Router>
+      </AbTestingProvider>
     </QueryClientProvider>
   );
 }
