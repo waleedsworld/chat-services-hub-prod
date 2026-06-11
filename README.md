@@ -7,6 +7,12 @@ A single, hand-built React front-end that ties together eight WhatsApp-flavoured
 **🔗 Run it in under a minute** — jump to [Getting started](#-getting-started-from-absolute-zero) and you'll have it live on `localhost:8080`.
 
 <p align="center">
+  <img src="assets/demo.gif" alt="Chat Services Hub — walkthrough of the landing page and service pages" width="100%" />
+</p>
+
+<p align="center"><em>A quick spin through the homepage and a few service pages.</em></p>
+
+<p align="center">
   <img src="docs/media/home-desktop.png" alt="Chat Services Hub landing page" width="100%" />
 </p>
 
