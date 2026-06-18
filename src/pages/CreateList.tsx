@@ -389,7 +389,7 @@ export default function CreateList() {
                       <div>
                         <Label>Number Column</Label>
                         <select 
-                          className="w-full p-2 border rounded-md"
+                          className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                           value={numberColumnIndex}
                           onChange={(e) => setNumberColumnIndex(e.target.value)}
                         >
@@ -409,7 +409,7 @@ export default function CreateList() {
                           <div key={field} className="flex gap-2 items-center mt-2">
                             <Label className="w-40">{field}</Label>
                             <select 
-                              className="w-full p-2 border rounded-md"
+                              className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                               value={selectedHeaders[field] || ""}
                               onChange={(e) => setSelectedHeaders({
                                 ...selectedHeaders,
@@ -437,7 +437,7 @@ export default function CreateList() {
                               onChange={(e) => updateCustomField(index, 'key', e.target.value)}
                             />
                             <select 
-                              className="w-full p-2 border rounded-md"
+                              className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                               value={field.value}
                               onChange={(e) => updateCustomField(index, 'value', e.target.value)}
                             >

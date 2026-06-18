@@ -150,7 +150,7 @@ export default function CreateCampaign() {
                 <Label htmlFor="listSelect">Select Number List</Label>
                 <select
                   id="listSelect"
-                  className="w-full p-2 border rounded-md bg-white"
+                  className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   value={campaignData.selectedList}
                   onChange={(e) => {
                     console.log("Selected list:", e.target.value);

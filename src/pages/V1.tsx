@@ -372,7 +372,7 @@ export default function V1() {
                     <Label htmlFor="nameColumn">Name Column</Label>
                     <select
                       id="nameColumn"
-                      className="w-full p-2 border rounded"
+                      className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       value={nameColumn}
                       onChange={(e) => setNameColumn(e.target.value)}
                     >
@@ -389,7 +389,7 @@ export default function V1() {
                     <Label htmlFor="numberColumn">Number Column</Label>
                     <select
                       id="numberColumn"
-                      className="w-full p-2 border rounded"
+                      className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       value={numberColumn}
                       onChange={(e) => handleNumberColumnSelect(e.target.value)}
                     >
@@ -439,7 +439,7 @@ export default function V1() {
                     <Label htmlFor="rowSelection">Row Selection</Label>
                     <select
                       id="rowSelection"
-                      className="w-full p-2 border rounded"
+                      className="w-full p-2 border border-input rounded-md bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       value={rowSelection}
                       onChange={(e) => setRowSelection(e.target.value as "top" | "skip")}
                     >
