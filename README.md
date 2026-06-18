@@ -1,6 +1,18 @@
-# 💬 Chat Services Hub
+<h1 align="center">💬 Chat Services Hub</h1>
 
-> Every WhatsApp business workflow, under one roof. Messaging, OTP, surveys, alerts, leads, trading bots — and a live API playground to poke at it all.
+<p align="center">
+  <strong>Every WhatsApp business workflow, under one roof.</strong><br />
+  Messaging, OTP, surveys, alerts, leads, trading bots — and a live API playground to poke at it all.
+</p>
+
+<p align="center">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-22c55e.svg" />
+  <img alt="React 18" src="https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white" />
+  <img alt="Vite 5" src="https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-3-06b6d4?logo=tailwindcss&logoColor=white" />
+  <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-25D366.svg" />
+</p>
 
 A single, hand-built React front-end that ties together eight WhatsApp-flavoured services into one tidy, theme-aware hub. Think of it as the switchboard for a whole messaging platform: pick a tile, land on a rich service page, and get straight to the good stuff.
 
@@ -11,6 +23,8 @@ A single, hand-built React front-end that ties together eight WhatsApp-flavoured
 </p>
 
 <p align="center"><em>A quick spin through the homepage and a few service pages.</em></p>
+
+<p align="center"><strong>🌐 Live demo:</strong> deploying soon</p>
 
 <p align="center">
   <img src="docs/media/home-desktop.png" alt="Chat Services Hub landing page" width="100%" />
@@ -127,6 +141,27 @@ That `dist/` folder is a plain static bundle — drop it on Cloudflare Pages, Ne
 | Alerts service | Mobile |
 |----------------|--------|
 | ![Alerts service](docs/media/alerts-service.png) | <img src="docs/media/home-mobile.png" width="260" alt="Mobile view" /> |
+
+---
+
+## 🏗️ Architecture
+
+It's a pure client-side SPA — no server of its own. `main.tsx` mounts the app,
+`App.tsx` wires every route through React Router v6, and each service lives in its
+own page under `src/pages/`. Shared chrome (Navbar, Hero, SideDrawer, Footer) is
+composed from `src/components/`, styled with Tailwind and shadcn/ui primitives.
+The `apiService` layer in `src/services/` is the single fetch boundary, with
+TanStack Query handling caching and request state. Theme is persisted client-side
+via the `use-theme` hook, and everything builds down to a static bundle in `dist/`.
+
+```mermaid
+flowchart LR
+  U[User] --> R[React Router]
+  R --> P[Service pages]
+  P --> Q[TanStack Query]
+  Q --> S[apiService]
+  S --> API[(WhatsApp APIs)]
+```
 
 ---
 
