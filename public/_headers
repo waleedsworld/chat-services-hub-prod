@@ -1,0 +1,21 @@
+# Long-lived immutable caching for fingerprinted build assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static media
+/*.png
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800
+
+# HTML should always be revalidated so users get new deploys
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Baseline security headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

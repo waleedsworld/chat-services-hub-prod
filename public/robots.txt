@@ -1,0 +1,5 @@
+# Chat Services Hub
+User-agent: *
+Allow: /
+
+Sitemap: https://chat-services-hub.pages.dev/sitemap.xml
