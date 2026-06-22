@@ -62,6 +62,7 @@ export function SideDrawer() {
         <Button
           variant="outline"
           size="icon"
+          aria-label="Open services menu"
           className="fixed right-4 top-20 z-50"
         >
           <Menu className="h-5 w-5" />
@@ -77,6 +78,7 @@ export function SideDrawer() {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Close menu"
                 className="absolute right-4 top-4"
               >
                 <X className="h-5 w-5" />

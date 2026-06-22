@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Loader2, InboxIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -162,7 +163,14 @@ export default function ReviewNumbers() {
             </CardHeader>
             <CardContent className="space-y-4">
               {isLoading ? (
-                <p>Loading...</p>
+                <div
+                  className="flex flex-col items-center justify-center gap-3 py-10 text-muted-foreground"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+                  <p className="text-sm">Loading next number…</p>
+                </div>
               ) : nextNumber ? (
                 <>
                   <div>
@@ -192,7 +200,12 @@ export default function ReviewNumbers() {
                   </div>
                 </>
               ) : (
-                <p>No numbers to review for this campaign.</p>
+                <div className="flex flex-col items-center justify-center gap-3 py-10 text-center text-muted-foreground">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+                    <InboxIcon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <p className="text-sm">No numbers to review for this campaign.</p>
+                </div>
               )}
             </CardContent>
           </Card>
